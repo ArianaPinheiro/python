@@ -2,7 +2,10 @@ import textwrap
 
 
 def menu():
-    menu = """\n
+    """
+    Exibe o menu principal e retorna a opção escolhida pelo usuário.
+    """  # <-- DOCSTRING ADICIONADA
+    menu_texto = """\n
     ================ MENU ================
     [d]\tDepositar
     [s]\tSacar
@@ -12,10 +15,15 @@ def menu():
     [nu]\tNovo usuário
     [q]\tSair
     => """
-    return input(textwrap.dedent(menu))
+    return input(textwrap.dedent(menu_texto))  # <-- VARIÁVEL RENOMEADA p/ não confundir com função
 
 
 def depositar(saldo, valor, extrato, /):
+    """
+    Realizar depósito na conta se o valor for positivo.
+    Retorna o saldo e o extrato atualizado.
+    """ # <-- DOCSTRING ADICIONADA
+
     if valor > 0:
         saldo += valor
         extrato += f"Depósito:\tR$ {valor:.2f}\n"
@@ -151,6 +159,7 @@ def main():
             listar_contas(contas)
 
         elif opcao == "q":
+            print("Saindo do sistema. Até logo!") # <-- MENSAGEM ADICIONADA
             break
 
         else:
